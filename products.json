@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-toast-22-5-byte-10-000mah-22-5w",
+    "name": "Oraimo Toast 22.5 Byte 10,000mAh 22.5W",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "10,000mAh high-density battery with 22.5W fast charging (PD & QC 3.0), LED digital battery percentage display, dual USB-A + Type-C ports, and multi-protect safety system.",
+    "images": [
+      {
+        "src": "asset/oraimo-10000mah-22w.webp",
+        "alt": "Oraimo Toast 22.5 Byte 10,000mAh 22.5W"
+      }
+    ],
+    "price": 15000,
+    "tags": "Oraimo 10000 mAh"
+  },
+  {
     "id": "huawei-mate-x7-cooling-case",
     "name": "Huawei Mate X7 Micro Pump Liquid Cooling Case",
     "cat": "accessories",
