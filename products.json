@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-traveler-12-byte-20-000mah-power-bank-led-display",
+    "name": "Oraimo Traveler 12 Byte 20,000mAh Power Bank (LED Display)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "20,000mAh high-capacity battery with 12W charging, two-way USB Type-C (IN/OUT) + dual USB-A ports, LED digital battery percentage display, and AniFast multi-protect safety system.",
+    "images": [
+      {
+        "src": "asset/oraimo-traveler-20000mah.webp",
+        "alt": "Oraimo Traveler 12 Byte 20,000mAh Power Bank (LED Display)"
+      }
+    ],
+    "price": 25900,
+    "tags": "oraimo traveler 12 byte 20,000mah power bank (led display) oraimo accessories accessories"
+  },
+  {
     "id": "oraimo-toast-22-5-byte-10-000mah-22-5w",
     "name": "Oraimo Toast 22.5 Byte 10,000mAh 22.5W",
     "cat": "accessories",
