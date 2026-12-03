@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
+    <title>Verified Mobile Hub Ng - Phones, Foldables, OEM Parts &amp; Repairs in Abuja</title>
+    <meta name="description" content="Verified Mobile Hub Ng (CAC BN 8804904) - smartphones, foldables, wearables, accessories and original OEM spare parts. Walk-in store at Banex Plaza, Wuse 2, Abuja. Order on WhatsApp, nationwide delivery.">
+    <meta name="theme-color" content="#F68B1E">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZQYJRMHKF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0ZQYJRMHKF');
+    </script>
+</head>
+<body>
+
+    <!-- Top trust strip -->
+    <div class="trust-strip">
+        <div class="wrap trust-strip__inner">
+            <span>CAC Registered: <strong>BN 8804904</strong></span>
+            <span class="dot" aria-hidden="true">•</span>
+            <span>Walk-In Store: Shop 19, Cappador's Centre, Banex Plaza, Wuse 2, Abuja</span>
+            <span class="dot" aria-hidden="true">•</span>
+            <span>Nationwide Delivery</span>
+        </div>
+    </div>
+
+    <!-- Sticky header -->
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a href="#" class="logo" aria-label="Verified Mobile Hub Ng home">
+                <span class="logo__mark" aria-hidden="true">V</span>
+                <span class="logo__text">Verified Mobile Hub <em>Ng</em></span>
+            </a>
+            <div class="search">
+                <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="searchInput" placeholder="Search smartphones, foldables, OEM parts, accessories..." aria-label="Search products" autocomplete="off">
+            </div>
+            <a class="header-wa" href="https://wa.me/2347018710791?text=Hello%20Verified%20Mobile%20Hub%20Ng%2C%20I%20want%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.907h.004c4.368 0 7.926-3.558 7.93-7.93a7.9 7.9 0 0 0-2.327-5.645ZM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.194-.588-1.379-.656-.185-.069-.32-.102-.455.101-.135.2-.521.656-.639.791-.118.135-.236.152-.438.05-.202-.102-.852-.314-1.622-1.002-.6-.535-1.005-1.197-1.123-1.4-.118-.202-.013-.311.088-.412.09-.09.202-.236.303-.354.101-.118.135-.2.203-.336.067-.136.034-.253-.017-.354-.05-.101-.455-1.096-.624-1.492-.164-.396-.333-.341-.454-.341-.118-.006-.253-.006-.388-.006-.135 0-.355.051-.54.253-.186.202-.71.694-.71 1.695s.73 1.986.831 2.122c.101.135 1.432 2.187 3.466 3.064.483.208.86.332 1.154.425.485.154.927.132 1.277.08.39-.058 1.194-.488 1.362-.958.168-.471.168-.875.118-.959-.05-.084-.185-.135-.386-.235"/></svg>
+                <span class="header-wa__text">Help<br><small>+234 701 871 0791</small></span>
+            </a>
+            <button class="bag-btn" id="bagOpen" type="button" aria-label="Open Inquiry Bag">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                <span class="bag-btn__label">Inquiry Bag</span>
+                <span class="bag-btn__count" id="bagCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Category strip -->
+    <nav class="cat-strip" aria-label="Product categories">
+        <div class="wrap cat-strip__inner" id="categoryPills">
+            <button class="pill is-active" type="button" data-cat="all">All Products</button>
+            <button class="pill" type="button" data-cat="flagships">Flagship Phones</button>
+            <button class="pill" type="button" data-cat="foldables">Foldables</button>
+            <button class="pill" type="button" data-cat="wearables">Wearables</button>
+            <button class="pill" type="button" data-cat="accessories">Accessories</button>
+            <button class="pill" type="button" data-cat="parts">OEM Spare Parts</button>
+            <button class="pill" type="button" data-cat="repairs">Phone Swaps &amp; Repairs</button>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <!-- Compact hero -->
+        <section class="hero" aria-label="Promotions">
+            <div class="hero__main">
+                <span class="tag">Direct Preorders</span>
+                <h1>Original flagships &amp; genuine OEM parts, verified in Abuja</h1>
+                <p>Order on WhatsApp, pick up at Banex Plaza or get it delivered nationwide.</p>
+                <a href="#catalog" class="btn btn--light">Shop all products</a>
+            </div>
+            <a href="#catalog" class="hero__tile" data-jump="parts">
+                <strong>OEM Parts Sourcing</strong>
+                <span>Original replacement components</span>
+            </a>
+            <a href="#repairs" class="hero__tile hero__tile--alt">
+                <strong>Specialist Repairs &amp; Swaps</strong>
+                <span>Redmi • Huawei • Nokia • Samsung</span>
+            </a>
+        </section>
+
+        <!-- Catalog -->
+        <section id="catalog" class="catalog" aria-labelledby="catalogTitle">
+            <div class="catalog__head">
+                <h2 id="catalogTitle">All Products</h2>
+                <span class="catalog__count" id="resultCount"></span>
+            </div>
+            <div class="brand-row" id="brandChips" role="group" aria-label="Filter by brand">
+                <button class="chip is-active" type="button" data-brand="all">All Brands</button>
+                <button class="chip" type="button" data-brand="apple">Apple</button>
+                <button class="chip" type="button" data-brand="samsung">Samsung</button>
+                <button class="chip" type="button" data-brand="huawei">Huawei</button>
+                <button class="chip" type="button" data-brand="xiaomi">Redmi/Xiaomi</button>
+                <button class="chip" type="button" data-brand="nokia">Nokia/HMD</button>
+                <button class="chip" type="button" data-brand="google">Google Pixel</button>
+            </div>
+            <div class="grid" id="productGrid" aria-live="polite"></div>
+            <div class="empty" id="emptyState" hidden>
+                <p><strong>No items match your search yet.</strong></p>
+                <p>We source on request. Tell us what you need and we'll quote you.</p>
+                <a class="btn btn--orange" id="emptyWa" href="https://wa.me/2347018710791" target="_blank" rel="noopener noreferrer">Request on WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- Repairs -->
+        <section id="repairs" class="repairs" aria-labelledby="repairsTitle">
+            <div class="repairs__info">
+                <h2 id="repairsTitle">Phone Swaps &amp; Specialist Repairs</h2>
+                <p>Repairs and swaps for Redmi, Huawei, Nokia and Samsung phones. Pick your phone and the issue, and we'll send you a quote on WhatsApp.</p>
+                <ul class="ticks">
+                    <li>Original OEM replacement components</li>
+                    <li>Walk-in diagnostics at Banex Plaza, Wuse 2</li>
+                    <li>Trade in your old phone for a newer one</li>
+                </ul>
+            </div>
+            <form class="repair-form" id="repairForm" novalidate>
+                <div class="field">
+                    <label for="rType">Service</label>
+                    <select id="rType" required>
+                        <option value="Repair">Repair</option>
+                        <option value="Phone Swap / Trade-in">Phone Swap / Trade-in</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="rBrand">Brand</label>
+                    <select id="rBrand" required>
+                        <option value="">Select brand</option>
+                        <option>Redmi / Xiaomi</option>
+                        <option>Huawei</option>
+                        <option>Samsung</option>
+                        <option>Nokia / HMD</option>
+                        <option>Apple</option>
+                        <option>Google Pixel</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="rModel">Phone model</label>
+                    <input id="rModel" type="text" placeholder="e.g. Redmi Note 13, Galaxy S22 Ultra" required>
+                </div>
+                <div class="field">
+                    <label for="rIssue">Issue</label>
+                    <select id="rIssue" required>
+                        <option value="">Select issue</option>
+                        <option>Cracked / broken screen</option>
+                        <option>Battery draining / not charging</option>
+                        <option>Charging port fault</option>
+                        <option>Back cover / housing replacement</option>
+                        <option>Camera fault</option>
+                        <option>Water damage</option>
+                        <option>Software / boot issue</option>
+                        <option>Speaker / microphone fault</option>
+                        <option>Swap to a newer phone</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="field field--full">
+                    <label for="rNote">Extra details (optional)</label>
+                    <textarea id="rNote" rows="2" placeholder="Describe the problem or the phone you want to swap to"></textarea>
+                </div>
+                <p class="form-error" id="repairError" role="alert" hidden>Please choose a brand, enter your phone model and select an issue.</p>
+                <button type="submit" class="btn btn--orange btn--block field--full">Get Repair Quote on WhatsApp</button>
+            </form>
+        </section>
+
+        <!-- Value props -->
+        <section class="props" aria-label="Why shop with us">
+            <div class="prop"><strong>CAC Verified</strong><span>BN 8804904</span></div>
+            <div class="prop"><strong>Walk-In Store</strong><span>Banex Plaza, Wuse 2</span></div>
+            <div class="prop"><strong>Nationwide Delivery</strong><span>Across all 36 states</span></div>
+            <div class="prop"><strong>Order on WhatsApp</strong><span>+234 701 871 0791</span></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap footer__grid">
+            <div>
+                <h3>Verified Mobile Hub Ng</h3>
+                <p>Premium Flagships &amp; Original Maintenance Engineering Components. Repairs and swap of Redmi | Huawei | Nokia | Samsung Phones.</p>
+                <p class="footer__cac">Registered with the Corporate Affairs Commission: <strong>BN 8804904</strong></p>
+            </div>
+            <div>
+                <h3>Walk-In Store &amp; Pickup</h3>
+                <address>Shop 19, Cappador's Centre,<br>Banex Plaza, Wuse 2, Abuja</address>
+                <p><strong>Store hours:</strong><br>Mon – Sat: 9:00 AM – 6:00 PM<br>Sunday: Closed</p>
+            </div>
+            <div>
+                <h3>Preorder Policy</h3>
+                <ul class="footer__list">
+                    <li>Every order is confirmed with you on WhatsApp before payment.</li>
+                    <li>Preorder items are sourced on request; we share the expected arrival time when you order.</li>
+                    <li>Pick up in-store in Abuja or choose nationwide delivery.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact Us</h3>
+                <a class="footer__link" href="https://wa.me/2347018710791?text=Hello%20Verified%20Mobile%20Hub%20Ng%2C%20I%20want%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer">WhatsApp: +234 701 871 0791</a>
+                <a class="footer__link" href="tel:+2347018710791">Call: +234 701 871 0791</a>
+                <a class="footer__link" href="https://web.facebook.com/profile.php?id=61584080218409" target="_blank" rel="noopener noreferrer">Follow Us on Facebook</a>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 Verified Mobile Hub Ng. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Product modal -->
+    <div class="overlay" id="modalOverlay" hidden></div>
+    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <button class="icon-close" type="button" data-close="modal" aria-label="Close">&times;</button>
+        <div class="modal__body" id="modalBody"></div>
+    </div>
+
+    <!-- Inquiry bag drawer -->
+    <aside class="drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+        <div class="drawer__head">
+            <h2 id="bagTitle">Inquiry Bag</h2>
+            <button class="icon-close" type="button" data-close="drawer" aria-label="Close">&times;</button>
+        </div>
+        <div class="drawer__items" id="bagItems"></div>
+        <div class="drawer__foot" id="bagFoot">
+            <div class="drawer__total"><span>Estimated total</span><strong id="bagTotal">₦0</strong></div>
+            <a class="btn btn--orange btn--block" id="bagSend" href="#" target="_blank" rel="noopener noreferrer">Send Order List on WhatsApp</a>
+            <button class="btn btn--ghost btn--block" id="bagClear" type="button">Clear bag</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
