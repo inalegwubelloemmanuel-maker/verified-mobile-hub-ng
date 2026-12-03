@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-traveler-15-flash-20-000mah-power-bank-15w-fast-charg",
+    "name": "Oraimo Traveler 15 Flash 20,000mAh Power Bank (15W Fast Charge & LED Flashlight)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "20,000mAh high-capacity battery with 15W Type-C fast charging, built-in bright LED emergency flashlight, dual USB-A + Type-C ports, 4-LED battery level indicator, and AniFast multi-protect safety system.",
+    "images": [
+      {
+        "src": "asset/oraimo-traveler-15-20000mah.webp",
+        "alt": "Oraimo Traveler 15 Flash 20,000mAh Power Bank (15W Fast Charge & LED Flashlight)"
+      }
+    ],
+    "price": 25000,
+    "tags": "Oraimo Traveler 15 Flash 20,000mAh Power Bank (15W Fast Charge & LED Flashlight)"
+  },
+  {
     "id": "oraimo-magcable-60w-magnetic-self-winding-type-c-to-type-c-c",
     "name": "Oraimo MagCable 60W Magnetic Self-Winding Type-C to Type-C Cable (1m)",
     "cat": "accessories",
