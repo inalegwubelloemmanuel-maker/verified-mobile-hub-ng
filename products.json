@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-conch-2-wired-earphones-3-5mm-jack-deep-bass",
+    "name": "Oraimo Conch 2 Wired Earphones (3.5mm Jack, Deep Bass)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Original Oraimo Conch 2 3.5mm wired in-ear earphones with HD stereo sound, enhanced deep bass, built-in microphone with single-button call/music control, and durable tangle-resistant cable.",
+    "images": [
+      {
+        "src": "asset/oraimo-conch-2.webp",
+        "alt": "Oraimo Conch 2 Wired Earphones (3.5mm Jack, Deep Bass)"
+      }
+    ],
+    "price": 3500,
+    "tags": "Oraimo Earphones (3.5mm Jack, Deep Bass)"
+  },
+  {
     "id": "oraimo-digiline-100w-type-c-to-type-c-fast-charging-cable-le",
     "name": "Oraimo DigiLine 100W Type-C to Type-C Fast Charging Cable (LED Wattage Display)",
     "cat": "accessories",
