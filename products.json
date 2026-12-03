@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-powersolar-12-000mah-38-4wh-22-5w-portable-solar-ligh",
+    "name": "Oraimo PowerSolar 12,000mAh (38.4Wh) 22.5W Portable Solar Lighting & Charging System",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "Complete off-grid solar kit featuring a 12,000mAh (38.4Wh) LiFePO4 battery station (10-year lifespan) with 22.5W fast charging, 10W solar panel, LED battery percentage display, and 3 bright LED lamps (1 tube light + 2 hanging bulbs with individual switches, 50,000-hour LED lifespan).",
+    "images": [
+      {
+        "src": "asset/oraimo-power-solar.webp",
+        "alt": "Oraimo PowerSolar 12,000mAh (38.4Wh) 22.5W Portable Solar Lighting & Charging System"
+      }
+    ],
+    "price": 89500,
+    "tags": "Oraimo PowerSolar 12,000mAh (38.4Wh) 22.5W Portable Solar Lighting & Charging System"
+  },
+  {
     "id": "oraimo-traveler-15-flash-20-000mah-power-bank-15w-fast-charg",
     "name": "Oraimo Traveler 15 Flash 20,000mAh Power Bank (15W Fast Charge & LED Flashlight)",
     "cat": "accessories",
