@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-digiline-100w-type-c-to-type-c-fast-charging-cable-le",
+    "name": "Oraimo DigiLine 100W Type-C to Type-C Fast Charging Cable (LED Wattage Display)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "100W Power Delivery (PD) braided USB Type-C to Type-C fast-charging & data cable with real-time LED wattage display, reinforced aluminum alloy connectors, and anti-fray nylon weave (compatible with iPhone 15/16/17, Samsung, Huawei, Google Pixel, and USB-C laptops).  \n​",
+    "images": [
+      {
+        "src": "asset/oraimo-digiline-100w-cable.webp",
+        "alt": "Oraimo DigiLine 100W Type-C to Type-C Fast Charging Cable (LED Wattage Display)"
+      }
+    ],
+    "price": 6100,
+    "tags": "Oraimo DigiLine 100W Type-C to Type-C Fast Charging Cable (LED Wattage Display)"
+  },
+  {
     "id": "oraimo-watch-5-lite-smart-watch-2-01-hd-display-bluetooth-ca",
     "name": "Oraimo Watch 5 Lite Smart Watch (2.01\" HD Display, Bluetooth Calls)",
     "cat": "accessories",
