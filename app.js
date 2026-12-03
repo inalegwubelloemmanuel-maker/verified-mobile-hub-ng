@@ -5,10 +5,13 @@
     var BAG_KEY = 'vmh_inquiry_bag_v1';
 
     /* ---------------- Product catalogue ----------------
+       The live catalogue is loaded from products.json (managed in admin.html).
+       FALLBACK_PRODUCTS below is only a safety net, used if products.json
+       cannot be fetched. It can be older than the live data.
        status: "In Stock" | "Preorder" | "OEM Part"
        inquiry: wording used in the WhatsApp message
     ---------------------------------------------------- */
-    var PRODUCTS = [
+    var FALLBACK_PRODUCTS = [
         {
             id: 'huawei-mate-x7-cooling-case',
             name: 'Huawei Mate X7 Micro Pump Liquid Cooling Case',
@@ -178,6 +181,7 @@
             tags: 'xiaomi redmi note 15 pro plus 5g elite smartphone premium speed flagship preorder'
         }
     ];
+    var PRODUCTS = [];
 
     var CAT_LABELS = {
         all: 'All Products', flagships: 'Flagship Phones', foldables: 'Foldables', wearables: 'Wearables',
@@ -185,7 +189,7 @@
     };
     var BRAND_LABELS = {
         apple: 'Apple', samsung: 'Samsung', huawei: 'Huawei', xiaomi: 'Redmi/Xiaomi',
-        nokia: 'Nokia/HMD', google: 'Google Pixel'
+        nokia: 'Nokia/HMD', google: 'Google Pixel', oraimo: 'Oraimo'
     };
 
     /* ---------------- Helpers ---------------- */
@@ -205,6 +209,11 @@
     function minPrice(p) {
         if (!p.variants) return p.price;
         return Math.min.apply(null, p.variants.map(function (v) { return v.price; }));
+    }
+    var NO_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#f5f5f5"/><text x="200" y="205" font-family="Arial" font-size="18" text-anchor="middle" fill="#9ca3af">No image</text></svg>');
+    function imgOf(p, i) {
+        var im = p.images && p.images[i || 0];
+        return im && im.src ? im : { src: NO_IMG, alt: p.name };
     }
     function statusClass(s) { return s === 'In Stock' ? 'badge--stock' : s === 'OEM Part' ? 'badge--oem' : 'badge--pre'; }
 
@@ -236,7 +245,7 @@
         if (state.cat !== 'all' && p.cat !== state.cat) return false;
         if (state.brand !== 'all' && p.brand !== state.brand) return false;
         if (state.q) {
-            var hay = (p.name + ' ' + p.specs + ' ' + p.tags + ' ' + p.series + ' ' + (p.model || '') + ' ' + CAT_LABELS[p.cat] +
+            var hay = (p.name + ' ' + p.specs + ' ' + p.tags + ' ' + p.series + ' ' + (p.model || '') + ' ' + (CAT_LABELS[p.cat] || '') +
                 (p.variants ? ' ' + p.variants.map(function (v) { return v.label; }).join(' ') : '')).toLowerCase();
             var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
             for (var i = 0; i < words.length; i++) { if (hay.indexOf(words[i]) === -1) return false; }
@@ -245,16 +254,16 @@
     }
 
     function cardHTML(p) {
-        var img = p.images[0];
+        var img = imgOf(p, 0);
         var priceHTML = p.variants
             ? '<span class="card__from">From</span> ' + naira(minPrice(p))
             : naira(p.price);
         var sub = p.variants ? '<span class="card__sub">' + p.variants.length + ' variants</span>' : '<span class="card__sub">' + esc(p.series) + '</span>';
         return '' +
-            '<article class="card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="View details: ' + esc(p.name) + '">' +
+            '<article class="card" data-id="' + esc(p.id) + '" tabindex="0" role="button" aria-label="View details: ' + esc(p.name) + '">' +
                 '<div class="card__media">' +
-                    '<span class="badge ' + statusClass(p.status) + '">' + p.status + '</span>' +
-                    '<img src="' + img.src + '" alt="' + esc(img.alt) + '" loading="lazy" width="400" height="400">' +
+                    '<span class="badge ' + statusClass(p.status) + '">' + esc(p.status) + '</span>' +
+                    '<img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy" width="400" height="400">' +
                 '</div>' +
                 '<div class="card__body">' +
                     '<h3 class="card__title">' + esc(p.name) + '</h3>' +
@@ -377,7 +386,7 @@
         var selected = p.variants ? p.variants[0] : null;
         var thumbs = p.images.length > 1
             ? '<div class="gallery__thumbs">' + p.images.map(function (im, i) {
-                return '<button type="button" class="thumb' + (i === 0 ? ' is-active' : '') + '" data-src="' + im.src + '" data-alt="' + esc(im.alt) + '"><img src="' + im.src + '" alt="" loading="lazy"></button>';
+                return '<button type="button" class="thumb' + (i === 0 ? ' is-active' : '') + '" data-src="' + esc(im.src) + '" data-alt="' + esc(im.alt) + '"><img src="' + esc(im.src) + '" alt="" loading="lazy"></button>';
             }).join('') + '</div>'
             : '';
         var variantsHTML = p.variants
@@ -392,11 +401,11 @@
 
         $('#modalBody').innerHTML = '' +
             '<div class="gallery">' +
-                '<div class="gallery__main"><img id="galleryMain" src="' + p.images[0].src + '" alt="' + esc(p.images[0].alt) + '"></div>' +
+                '<div class="gallery__main"><img id="galleryMain" src="' + esc(imgOf(p, 0).src) + '" alt="' + esc(imgOf(p, 0).alt) + '"></div>' +
                 thumbs +
             '</div>' +
             '<div class="detail">' +
-                '<div class="detail__meta"><span class="badge ' + statusClass(p.status) + '">' + p.status + '</span><span class="detail__series">' + esc(p.series) + '</span></div>' +
+                '<div class="detail__meta"><span class="badge ' + statusClass(p.status) + '">' + esc(p.status) + '</span><span class="detail__series">' + esc(p.series) + '</span></div>' +
                 '<h2 id="modalTitle">' + esc(p.name) + '</h2>' +
                 '<div class="detail__price" id="modalPrice">' + naira(selected ? selected.price : p.price) + '</div>' +
                 variantsHTML +
@@ -467,13 +476,17 @@
     /* ---------------- Inquiry bag ---------------- */
     var bag = [];
     try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch (err) { bag = []; }
-    // drop stale entries
-    bag = bag.filter(function (it) {
-        var p = byId(it.id);
-        if (!p || !(it.qty > 0)) return false;
-        if (p.variants) return p.variants[it.v] !== undefined;
-        return it.v === null;
-    });
+    // Stale bag entries (products removed or changed in admin) are dropped
+    // once products.json has loaded - see pruneBag() below.
+    function pruneBag() {
+        bag = bag.filter(function (it) {
+            var p = byId(it.id);
+            if (!p || !(it.qty > 0)) return false;
+            if (p.variants) return p.variants[it.v] !== undefined;
+            return it.v === null;
+        });
+        saveBag();
+    }
 
     function saveBag() {
         try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (err) { /* storage unavailable */ }
@@ -514,11 +527,11 @@
             total += L.price * it.qty;
             return '' +
                 '<div class="line">' +
-                    '<img src="' + L.p.images[0].src + '" alt="" loading="lazy">' +
+                    '<img src="' + esc(imgOf(L.p, 0).src) + '" alt="" loading="lazy">' +
                     '<div class="line__info">' +
                         '<p class="line__name">' + esc(L.p.name) + '</p>' +
                         (L.v ? '<p class="line__var">' + esc(L.v.label) + '</p>' : '') +
-                        '<p class="line__price">' + naira(L.price) + ' <span class="line__status">· ' + L.p.status + '</span></p>' +
+                        '<p class="line__price">' + naira(L.price) + ' <span class="line__status">· ' + esc(L.p.status) + '</span></p>' +
                         '<div class="qty">' +
                             '<button type="button" data-qty="-1" data-i="' + i + '" aria-label="Decrease quantity">−</button>' +
                             '<span>' + it.qty + '</span>' +
@@ -603,6 +616,54 @@
         toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
     }
 
-    render();
-    renderBag();
+    /* ---------------- Load catalogue (products.json) ---------------- */
+    function normalize(p) {
+        return {
+            id: String(p.id),
+            name: String(p.name),
+            cat: p.cat || 'accessories',
+            brand: p.brand || '',
+            series: p.series || '',
+            status: p.status || 'In Stock',
+            inquiry: p.inquiry || 'Order',
+            model: p.model || '',
+            specs: p.specs || '',
+            condition: p.condition || '',
+            images: Array.isArray(p.images) ? p.images.filter(function (im) { return im && im.src; }) : [],
+            price: p.price,
+            variants: Array.isArray(p.variants) && p.variants.length ? p.variants : undefined,
+            tags: p.tags || ''
+        };
+    }
+    function isValid(p) {
+        if (!p || !p.id || !p.name) return false;
+        if (Array.isArray(p.variants) && p.variants.length) return true;
+        return typeof p.price === 'number' && p.price >= 0;
+    }
+
+    function loadProducts() {
+        if (typeof fetch !== 'function') return Promise.resolve(FALLBACK_PRODUCTS);
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+        return fetch('products.json?v=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function (data) {
+                var list = Array.isArray(data) ? data : (data && data.products);
+                if (!Array.isArray(list)) throw new Error('products.json is not a list');
+                return list.filter(isValid);
+            })
+            .catch(function () { return FALLBACK_PRODUCTS; })
+            .then(function (list) { if (timer) clearTimeout(timer); return list; });
+    }
+
+    grid.innerHTML = '<div class="empty" style="grid-column: 1 / -1"><p>Loading products...</p></div>';
+    loadProducts().then(function (list) {
+        PRODUCTS = list.filter(isValid).map(normalize);
+        pruneBag();
+        render();
+        renderBag();
+    });
 })();

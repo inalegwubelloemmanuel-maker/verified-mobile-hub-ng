@@ -1,0 +1,324 @@
+[
+  {
+    "id": "huawei-mate-x7-cooling-case",
+    "name": "Huawei Mate X7 Micro Pump Liquid Cooling Case",
+    "cat": "accessories",
+    "brand": "huawei",
+    "series": "Accessories",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "Active fluid-dynamic micro-pump thermal management. (Case only, device not included).",
+    "images": [
+      {
+        "src": "asset/huawei-cooling-case.jpg",
+        "alt": "Huawei Mate X7 Micro Pump Liquid Cooling Case"
+      }
+    ],
+    "price": 165500,
+    "tags": "huawei mate x7 micro pump liquid cooling case active fluid thermal management"
+  },
+  {
+    "id": "samsung-galaxy-ultra",
+    "name": "Samsung Galaxy Ultra Series",
+    "cat": "flagships",
+    "brand": "samsung",
+    "series": "Flagship Devices",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "Integrated S-Pen, elite multi-lens camera systems, premium workspace durability. fairly used Capacity: 6GB + 128GB",
+    "condition": "Fairly used (6GB + 128GB).",
+    "images": [
+      {
+        "src": "asset/samsung-ultra-front.jpg",
+        "alt": "Samsung Galaxy Ultra series front and back profile"
+      },
+      {
+        "src": "asset/samsung-ultra-side.jpg",
+        "alt": "Samsung Galaxy Ultra series side angle view with S-Pen"
+      }
+    ],
+    "price": 350000,
+    "tags": "samsung galaxy ultra series flagship smartphone spen pen mobile phone"
+  },
+  {
+    "id": "premium-foldable-system",
+    "name": "Next-Gen Premium Foldable System",
+    "cat": "foldables",
+    "brand": "huawei",
+    "series": "Premium Imports",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "2025 Huawei MateBook Fold ULTIMATE DESIGN harmonyOS 5 18-inch Mattepaper touchscreen Laptop OLED 1440Hz Folding Computer",
+    "images": [
+      {
+        "src": "asset/foldable-light.jpg",
+        "alt": "Premium foldable screen layout horizontal light theme"
+      },
+      {
+        "src": "asset/foldable-dark.jpg",
+        "alt": "Premium foldable screen layout dark theme styling"
+      }
+    ],
+    "price": 6000000,
+    "tags": "next-gen premium foldable system ultra thin dynamic flexible matrix screen panels display matrix huawei matebook fold laptop"
+  },
+  {
+    "id": "google-pixel-watch",
+    "name": "Google Pixel Smartwatch Series",
+    "cat": "wearables",
+    "brand": "google",
+    "series": "Wearables",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "Google Pixel - Android Smartwatch with Fitbit Activity Heart Rate Monitoring Tracking watch LTE Wifi Watch.",
+    "images": [
+      {
+        "src": "asset/pixel-watch-side.jpg",
+        "alt": "Google Pixel Watch isometric profile view"
+      },
+      {
+        "src": "asset/pixel-watch-face.jpg",
+        "alt": "Google Pixel Watch full circular face view"
+      }
+    ],
+    "price": 250000,
+    "tags": "google pixel smartwatch series minimalist clean curved dome glass tracking sensors wrist watch"
+  },
+  {
+    "id": "huawei-gt3-rear-cover",
+    "name": "Huawei Watch GT3 (46mm) Rear Cover Assembly",
+    "cat": "parts",
+    "brand": "huawei",
+    "series": "Engineering Parts",
+    "status": "OEM Part",
+    "inquiry": "Parts order",
+    "model": "GT3 46MM JPT-B29",
+    "specs": "Original Disassembly Rear Cover Assembly Component for Huawei Watch GT3 46MM JPT-B29 replace Parts.",
+    "condition": "Original disassembly component (OEM).",
+    "images": [
+      {
+        "src": "asset/gt3-cover-internal.jpg",
+        "alt": "Huawei Watch GT3 rear cover internal circuitry components"
+      },
+      {
+        "src": "asset/gt3-cover-layers.jpg",
+        "alt": "Huawei Watch GT3 multiple external casing layers"
+      },
+      {
+        "src": "asset/gt3-cover-housing.jpg",
+        "alt": "Huawei Watch GT3 fully assembled component view on wristband housing"
+      }
+    ],
+    "price": 85000,
+    "tags": "huawei watch gt3 46mm rear cover assembly component elements jpt-b29 repair diagnostics parts hardware maintenance oem spare"
+  },
+  {
+    "id": "colmi-p71",
+    "name": "COLMI P71 Smartwatch (Voice Calling Smartwatch)",
+    "cat": "wearables",
+    "brand": "colmi",
+    "series": "Wearables",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "COLMI P71 Voice Calling Smartwatch Health Monitoring IP68 Waterproof Smart Notifications Voice Assistant Smart Watch Men and women",
+    "images": [
+      {
+        "src": "asset/colmi-p71-watch.jpg",
+        "alt": "COLMI P71 Smartwatch view"
+      }
+    ],
+    "price": 40000,
+    "tags": "colmi p71 smartwatch smart watch bluetooth voice calling fitness tracking health monitoring"
+  },
+  {
+    "id": "huawei-band4-strap",
+    "name": "Premium Silicone Replacement Sport Strap Black for Huawei Band 4",
+    "cat": "accessories",
+    "brand": "huawei",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Ergonomic breathable lightweight Black Silicon track design with an industrial reinforced buckle for Huawei Band 4.",
+    "images": [
+      {
+        "src": "asset/replacement-sport-strap.jpg",
+        "alt": "Premium matte black replacement sport strap buckle closure"
+      }
+    ],
+    "price": 7500,
+    "tags": "premium replacement silicone sport strap band belt fitness watch tracker accessory huawei band 4"
+  },
+  {
+    "id": "xiaomi-smart-glasses",
+    "name": "Xiaomi Smart Audio & AI Eyewear Glasses",
+    "cat": "accessories",
+    "brand": "xiaomi",
+    "series": "Accessories",
+    "status": "Preorder",
+    "inquiry": "Preorder",
+    "specs": "Xiaomi 4k camera Glasses 800MP Multifunctional Photochromic Smart Glasses Bluetooth calling Photo video Music Translation",
+    "images": [
+      {
+        "src": "asset/smart-audio-glasses.jpg",
+        "alt": "Sleek black smart audio glasses profile"
+      }
+    ],
+    "price": 65000,
+    "tags": "xiaomi smart audio ai eyewear glasses sunglasses lenses ambient voice tech lifestyle wearable"
+  },
+  {
+    "id": "redmi-a5",
+    "name": "Redmi A5",
+    "cat": "flagships",
+    "brand": "xiaomi",
+    "series": "Redmi Series",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Reliable daily performance, large responsive display matrix, and robust battery efficiency with 5,200mAh battery.",
+    "images": [
+      {
+        "src": "asset/redmi-a5.jpg",
+        "alt": "Redmi A5 Sleek Profile View"
+      }
+    ],
+    "variants": [
+      {
+        "label": "4GB + 64GB",
+        "price": 104100
+      },
+      {
+        "label": "4GB + 128GB",
+        "price": 113700
+      }
+    ],
+    "tags": "xiaomi redmi a5 smartphone budget mobile phone preorder"
+  },
+  {
+    "id": "redmi-a7",
+    "name": "Redmi A7 / A7 Pro",
+    "cat": "flagships",
+    "brand": "xiaomi",
+    "series": "Redmi Series",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Upgraded processing profiles, crisp multi-lens camera systems, and enhanced multi-tasking capacity.",
+    "images": [
+      {
+        "src": "asset/redmi-a7-pro.jpg",
+        "alt": "Redmi A7 Pro Premium Variant Display"
+      }
+    ],
+    "variants": [
+      {
+        "label": "A7 (3GB + 64GB)",
+        "price": 126300
+      },
+      {
+        "label": "A7 Pro (4GB + 64GB)",
+        "price": 133900
+      },
+      {
+        "label": "A7 Pro (4GB + 128GB)",
+        "price": 152900
+      }
+    ],
+    "tags": "xiaomi redmi a7 a7pro pro smartphone mobile phone preorder"
+  },
+  {
+    "id": "redmi-15c",
+    "name": "Redmi 15C",
+    "cat": "flagships",
+    "brand": "xiaomi",
+    "series": "Redmi Series",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Massive storage capacity variations, optimized system configurations, and long-lasting cell lifecycle power.",
+    "images": [
+      {
+        "src": "asset/redmi-15c.jpg",
+        "alt": "Redmi 15C High Durability Casing View"
+      }
+    ],
+    "variants": [
+      {
+        "label": "4GB + 128GB",
+        "price": 189500
+      },
+      {
+        "label": "6GB + 128GB",
+        "price": 230600
+      },
+      {
+        "label": "8GB + 256GB",
+        "price": 250900
+      }
+    ],
+    "tags": "xiaomi redmi 15c smartphone battery life high storage device preorder"
+  },
+  {
+    "id": "redmi-note-15",
+    "name": "Redmi Note 15",
+    "cat": "flagships",
+    "brand": "xiaomi",
+    "series": "Redmi Note Series",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "High-tier crisp refresh rate displays, professional-grade processing chips, and sleek thin structural chassis design.",
+    "images": [
+      {
+        "src": "asset/redmi-note-15.jpg",
+        "alt": "Redmi Note 15 Premium Display Profile"
+      }
+    ],
+    "variants": [
+      {
+        "label": "6GB + 128GB",
+        "price": 320900
+      },
+      {
+        "label": "8GB + 256GB",
+        "price": 359500
+      }
+    ],
+    "tags": "xiaomi redmi note 15 high performance smartphone mobile phone preorder"
+  },
+  {
+    "id": "redmi-note-15-pro",
+    "name": "Redmi Note 15 Pro / Pro+ 5G",
+    "cat": "flagships",
+    "brand": "xiaomi",
+    "series": "Redmi Note Series Elite",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "The ultimate performance tier. Elite camera setups, blistering 5G modem configurations, massive RAM execution capabilities.",
+    "images": [
+      {
+        "src": "asset/redmi-note-15-pro.jpg",
+        "alt": "Redmi Note 15 Pro Variant Camera Setup"
+      },
+      {
+        "src": "asset/redmi-note-15-pro-5g.jpg",
+        "alt": "Redmi Note 15 Pro Plus 5G Ultra Speed Model"
+      }
+    ],
+    "variants": [
+      {
+        "label": "Pro (8GB + 256GB)",
+        "price": 462500
+      },
+      {
+        "label": "Pro (12GB + 512GB)",
+        "price": 541900
+      },
+      {
+        "label": "Pro+ 5G (8GB + 256GB)",
+        "price": 660900
+      },
+      {
+        "label": "Pro+ 5G (12GB + 512GB)",
+        "price": 738200
+      }
+    ],
+    "tags": "xiaomi redmi note 15 pro plus 5g elite smartphone premium speed flagship preorder"
+  }
+]

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#1F2937">
+    <title>Admin - Verified Mobile Hub Ng</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- No Google Analytics tag on purpose: the admin page handles your GitHub token and should not be tracked. -->
+    <style>
+        /* Admin-only additions. Uses the design tokens from style.css. */
+        body { padding-bottom: 96px; }
+        .adm-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+        .adm-bar .logo__text small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+        .adm-main { max-width: 760px; margin: 12px auto; }
+        .adm-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 14px; margin-bottom: 12px; }
+        .adm-card h1, .adm-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .adm-muted { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+        .adm-form { display: grid; gap: 12px; }
+        .adm-form .field input, .adm-form .field select, .adm-form .field textarea { font-size: 16px; } /* stops iOS zoom-on-focus */
+        .adm-form .field small, .adm-hint { color: var(--muted); font-size: 12px; }
+        .adm-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .adm-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #374151; }
+        .adm-check input { width: 18px; height: 18px; min-height: 0; accent-color: var(--orange); }
+        .adm-help { margin-top: 14px; font-size: 13px; color: #374151; }
+        .adm-help summary { cursor: pointer; font-weight: 600; }
+        .adm-help ol { margin: 8px 0 0 18px; display: grid; gap: 4px; }
+        .adm-help code { background: var(--canvas); padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+
+        .adm-alert { border-radius: var(--radius); padding: 10px 12px; margin-bottom: 12px; font-size: 13px; border: 1px solid; }
+        .adm-alert--error { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+        .adm-alert--ok { background: var(--green-soft); border-color: #86D5AC; color: #0B6B3A; }
+        .adm-alert--info { background: var(--orange-soft); border-color: #F9C98F; color: #8A4B07; }
+        .adm-alert a { text-decoration: underline; font-weight: 600; }
+
+        .adm-toolbar { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+        .adm-toolbar input, .adm-toolbar select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 4px; background: #fff; font-size: 16px; }
+        .adm-toolbar input:focus, .adm-toolbar select:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(246, 139, 30, .18); }
+        .adm-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
+        .adm-count { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+        .adm-items { display: grid; gap: 8px; }
+        .adm-item { display: grid; grid-template-columns: 64px 1fr; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+        .adm-item img { width: 64px; height: 64px; object-fit: contain; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+        .adm-item h3 { font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
+        .adm-item__meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .adm-item__price { font-weight: 700; margin-top: 2px; }
+        .adm-item__btns { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn--danger { background: #fff; color: #B91C1C; border: 1px solid #FCA5A5; }
+        .btn--danger:hover { background: #FEF2F2; }
+        .btn--danger-solid { background: #B91C1C; color: #fff; }
+        .btn--danger-solid:hover { background: #991B1B; }
+        .btn[disabled] { opacity: .55; pointer-events: none; }
+
+        .adm-formhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .adm-section { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 10px; }
+        .adm-section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #374151; }
+        .adm-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .adm-seg label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .adm-seg input { position: absolute; opacity: 0; pointer-events: none; }
+        .adm-seg label:has(input:checked) { border-color: var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
+        .adm-seg label:has(input:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; }
+        .adm-vrow { display: grid; grid-template-columns: 1.4fr 1fr 40px; gap: 6px; align-items: center; }
+        .adm-vrow input, .adm-addpath input { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 4px; font-size: 16px; background: #fff; }
+        .adm-vrow input:focus, .adm-addpath input:focus, .adm-irow input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(246, 139, 30, .18); }
+        .adm-vrow button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 4px; font-size: 20px; color: #B91C1C; background: #fff; }
+        .adm-irow { display: grid; grid-template-columns: 64px 1fr; gap: 8px 10px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: #FAFAFA; }
+        .adm-irow img { width: 64px; height: 64px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+        .adm-irow input { width: 100%; min-height: 38px; padding: 6px 8px; border: 1px solid #D1D5DB; border-radius: 4px; font-size: 16px; background: #fff; }
+        .adm-irow small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+        .adm-irow__a { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+        .adm-irow__a button { flex: 1; min-height: 34px; border: 1px solid var(--border); border-radius: 4px; background: #fff; font-size: 12.5px; font-weight: 600; }
+        .adm-irow__a button[data-img="del"] { color: #B91C1C; }
+        .adm-addpath { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+        .adm-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+
+        .adm-publish {
+            position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+            background: var(--dark); color: #fff; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+            display: flex; align-items: center; gap: 8px; box-shadow: 0 -4px 16px rgba(0, 0, 0, .2);
+        }
+        .adm-publish__txt { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; }
+        .adm-publish__txt span { display: block; font-size: 11.5px; color: #D1D5DB; }
+        .adm-publish .btn--ghost { color: #D1D5DB; }
+        .adm-publish .btn--ghost:hover { color: #fff; }
+
+        .modal.adm-dialog {
+            inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 32px));
+            max-height: none; border-radius: 10px; animation: none; padding: 20px;
+        }
+        .adm-dialog h2 { font-size: 17px; margin-bottom: 8px; }
+        .adm-dialog p { color: #374151; margin-bottom: 16px; overflow-wrap: anywhere; }
+        .adm-dialog__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        @media (min-width: 600px) {
+            .adm-toolbar { grid-template-columns: 1fr 200px; }
+            .adm-item { grid-template-columns: 72px 1fr auto; align-items: center; }
+            .adm-item img { width: 72px; height: 72px; }
+            .adm-item__btns { grid-column: auto; grid-template-columns: auto auto; }
+            .adm-item__btns .btn { min-width: 84px; }
+            .adm-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="wrap adm-bar">
+            <a href="./" class="logo" aria-label="Back to storefront">
+                <span class="logo__mark" aria-hidden="true">V</span>
+                <span class="logo__text">Verified Mobile Hub <em>Ng</em><small>Owner admin</small></span>
+            </a>
+            <button class="btn btn--outline" id="lockBtn" type="button" hidden>Lock / Sign out</button>
+        </div>
+    </header>
+
+    <main class="wrap adm-main">
+
+        <!-- ===== Owner login ===== -->
+        <section id="loginView" class="adm-card" aria-labelledby="loginTitle">
+            <h1 id="loginTitle">Owner login</h1>
+            <p class="adm-muted">Enter your GitHub details to manage products. Your token stays only in this browser tab (sessionStorage) and is wiped when you tap Lock / Sign out or close the tab.</p>
+            <form id="loginForm" class="adm-form" autocomplete="off" novalidate>
+                <div class="field">
+                    <label for="l_owner">GitHub Owner</label>
+                    <input id="l_owner" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="your-github-username" required>
+                </div>
+                <div class="field">
+                    <label for="l_repo">Repo Name</label>
+                    <input id="l_repo" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="verified-mobile-hub-ng" required>
+                </div>
+                <div class="field">
+                    <label for="l_branch">Branch</label>
+                    <input id="l_branch" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" value="main" required>
+                </div>
+                <div class="field">
+                    <label for="l_token">Fine-Grained Personal Access Token</label>
+                    <input id="l_token" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="github_pat_..." required>
+                </div>
+                <label class="adm-check"><input type="checkbox" id="l_show"> Show token</label>
+                <p class="form-error" id="loginError" role="alert" hidden></p>
+                <button type="submit" class="btn btn--orange btn--block" id="loginBtn">Unlock admin</button>
+            </form>
+            <details class="adm-help">
+                <summary>How do I create the token?</summary>
+                <ol>
+                    <li>On GitHub: Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; <strong>Fine-grained tokens</strong> &rarr; Generate new token.</li>
+                    <li><strong>Repository access:</strong> Only select repositories &rarr; choose this one repo only.</li>
+                    <li><strong>Permissions &rarr; Repository:</strong> <code>Contents</code> = <strong>Read and write</strong>. Leave everything else off.</li>
+                    <li>Set a short expiry (e.g. 30 days) and paste the token above.</li>
+                </ol>
+            </details>
+        </section>
+
+        <!-- ===== Product list ===== -->
+        <section id="listView" hidden aria-label="Stock list">
+            <div class="adm-alert" id="alertBox" role="status" hidden></div>
+            <div class="adm-toolbar">
+                <input type="search" id="q" placeholder="Search stock..." aria-label="Search stock" autocomplete="off">
+                <select id="catFilter" aria-label="Filter by category"></select>
+            </div>
+            <div class="adm-actions">
+                <button class="btn btn--orange" id="addBtn" type="button">+ Add new stock</button>
+                <button class="btn btn--outline" id="reloadBtn" type="button">Reload</button>
+            </div>
+            <p class="adm-count" id="count"></p>
+            <div class="adm-items" id="items"></div>
+        </section>
+
+        <!-- ===== Add / edit product ===== -->
+        <section id="editView" hidden aria-labelledby="editTitle">
+            <form id="editForm" class="adm-card adm-form" novalidate autocomplete="off">
+                <div class="adm-formhead">
+                    <h2 id="editTitle">Add product</h2>
+                    <button type="button" class="btn btn--ghost" id="cancelEdit">Cancel</button>
+                </div>
+
+                <div class="field">
+                    <label for="f_name">Product name</label>
+                    <input id="f_name" type="text" placeholder="e.g. Oraimo FreePods 4" required>
+                </div>
+                <div class="field">
+                    <label for="f_id">ID (used internally, no spaces)</label>
+                    <input id="f_id" type="text" autocapitalize="none" spellcheck="false" placeholder="auto-filled from the name" required>
+                    <small id="f_idHint">Letters, numbers and dashes only. Cannot be changed after the product is created.</small>
+                </div>
+                <div class="adm-row2">
+                    <div class="field">
+                        <label for="f_cat">Category</label>
+                        <select id="f_cat"></select>
+                    </div>
+                    <div class="field">
+                        <label for="f_brand">Brand</label>
+                        <select id="f_brand"></select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="f_series">Series</label>
+                    <input id="f_series" type="text" list="seriesList" placeholder="e.g. Accessories, Redmi Series">
+                    <datalist id="seriesList"></datalist>
+                </div>
+                <div class="adm-row2">
+                    <div class="field">
+                        <label for="f_status">Status</label>
+                        <select id="f_status"></select>
+                    </div>
+                    <div class="field">
+                        <label for="f_inquiry">WhatsApp inquiry</label>
+                        <select id="f_inquiry"></select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="f_specs">Specs / description</label>
+                    <textarea id="f_specs" rows="4" placeholder="Key features, capacity, compatibility..." required></textarea>
+                </div>
+                <div class="adm-row2">
+                    <div class="field">
+                        <label for="f_model">Model (optional)</label>
+                        <input id="f_model" type="text" placeholder="e.g. JPT-B29">
+                    </div>
+                    <div class="field">
+                        <label for="f_condition">Condition (optional)</label>
+                        <input id="f_condition" type="text" placeholder="e.g. Brand new, sealed">
+                    </div>
+                </div>
+
+                <div class="adm-section">
+                    <h3>Pricing</h3>
+                    <div class="adm-seg" role="radiogroup" aria-label="Pricing type">
+                        <label><input type="radio" name="priceMode" value="single" checked> Single price</label>
+                        <label><input type="radio" name="priceMode" value="variants"> Variants</label>
+                    </div>
+                    <div class="field" id="singleBox">
+                        <label for="f_price">Price (&#8358;)</label>
+                        <input id="f_price" type="text" inputmode="numeric" placeholder="e.g. 165500">
+                    </div>
+                    <div id="variantBox" hidden>
+                        <div id="variantList" class="adm-section" style="border-top:0;padding-top:0"></div>
+                        <button type="button" class="btn btn--outline btn--block" id="addVariant" style="margin-top:8px">+ Add variant</button>
+                    </div>
+                </div>
+
+                <div class="adm-section">
+                    <h3>Images</h3>
+                    <div id="imgList" class="adm-section" style="border-top:0;padding-top:0"></div>
+                    <label class="btn btn--outline btn--block" for="f_file">Upload photo from phone</label>
+                    <input class="adm-file" id="f_file" type="file" accept="image/*" multiple>
+                    <p class="adm-hint" id="imgStatus">Photos are resized to 1200px and saved into the asset/ folder when you Publish. The first image is the main one.</p>
+                    <div class="adm-addpath">
+                        <input type="text" id="f_imgpath" placeholder="Or an existing path, e.g. asset/oraimo-buds.jpg" autocapitalize="none" spellcheck="false" aria-label="Existing image path">
+                        <button type="button" class="btn btn--outline" id="addPath">Add</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="f_tags">Search tags</label>
+                    <textarea id="f_tags" rows="2" placeholder="Space-separated words people might search for. Leave blank to auto-generate."></textarea>
+                </div>
+
+                <p class="form-error" id="editError" role="alert" hidden></p>
+                <button type="submit" class="btn btn--orange btn--block">Save to draft</button>
+                <p class="adm-hint">Saved changes go live only after you tap <strong>Publish</strong> at the bottom.</p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Publish bar -->
+    <div class="adm-publish" id="publishBar" hidden>
+        <div class="adm-publish__txt"><strong id="pubCount"></strong><span id="pubStatus">Not live until you publish</span></div>
+        <button class="btn btn--ghost" id="discardBtn" type="button">Discard</button>
+        <button class="btn btn--orange" id="publishBtn" type="button">Publish</button>
+    </div>
+
+    <!-- Confirm dialog -->
+    <div class="overlay" id="overlay" hidden></div>
+    <div class="modal adm-dialog" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgMsg" hidden>
+        <h2 id="dlgTitle"></h2>
+        <p id="dlgMsg"></p>
+        <div class="adm-dialog__btns">
+            <button class="btn btn--outline" id="dlgCancel" type="button">Cancel</button>
+            <button class="btn btn--orange" id="dlgOk" type="button">OK</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* ---------------- Constants ---------------- */
+        const SESSION_KEY = 'vmh_admin_session_v1';   // sessionStorage: owner, repo, branch, token
+        const PREFS_KEY = 'vmh_admin_prefs_v1';       // localStorage: owner, repo, branch ONLY (never the token)
+        const API = 'https://api.github.com';
+        const PRODUCTS_PATH = 'products.json';
+        const ASSET_DIR = 'asset/';
+        const DEFAULTS = { owner: 'inalegwubelloemmanuel-maker', repo: 'verified-mobile-hub-ng', branch: 'main' };
+
+        const CATS = { flagships: 'Flagship Phones', foldables: 'Foldables', wearables: 'Wearables', accessories: 'Accessories', parts: 'OEM Spare Parts' };
+        const BRANDS = { apple: 'Apple', samsung: 'Samsung', huawei: 'Huawei', xiaomi: 'Redmi/Xiaomi', nokia: 'Nokia/HMD', google: 'Google Pixel', oraimo: 'Oraimo', colmi: 'Colmi' };
+        const STATUSES = ['In Stock', 'Preorder', 'OEM Part'];
+        const INQUIRIES = ['Order', 'Preorder', 'Parts order'];
+        const STATUS_INQUIRY = { 'In Stock': 'Order', 'Preorder': 'Preorder', 'OEM Part': 'Parts order' };
+        const KNOWN_KEYS = ['id', 'name', 'cat', 'brand', 'series', 'status', 'inquiry', 'model', 'specs', 'condition', 'images', 'price', 'variants', 'tags'];
+
+        /* ---------------- State ---------------- */
+        let session = null;            // { owner, repo, branch, token }
+        let products = [];             // working copy
+        let fileSha = null;            // SHA of products.json as last loaded/published
+        let changes = [];              // human-readable change log (drives the Publish bar)
+        let editing = null;            // { index, orig, idTouched, lastStatus }
+        let draft = null;
+        let busy = false;
+        const pending = new Map();     // image path -> base64 (uploaded on Publish)
+        const previews = new Map();    // image path -> data URL (for showing before it is live)
+
+        /* ---------------- Helpers ---------------- */
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const naira = (n) => '\u20A6' + Number(n).toLocaleString('en-NG');
+        const toInt = (v) => { const n = parseInt(String(v == null ? '' : v).replace(/[^\d]/g, ''), 10); return Number.isFinite(n) ? n : 0; };
+        const slugify = (s) => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+        const statusClass = (s) => s === 'In Stock' ? 'badge--stock' : s === 'OEM Part' ? 'badge--oem' : 'badge--pre';
+        const minPrice = (p) => Math.min.apply(null, p.variants.map((v) => Number(v.price)));
+        const imgs = (p) => Array.isArray(p.images) ? p.images : [];
+
+        let toastTimer;
+        function toast(msg) {
+            const t = $('#toast');
+            t.textContent = msg; t.hidden = false;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { t.hidden = true; }, 2800);
+        }
+        function showAlert(msg, kind, html) {
+            const box = $('#alertBox');
+            if (!msg) { box.hidden = true; box.innerHTML = ''; return; }
+            box.className = 'adm-alert adm-alert--' + (kind || 'info');
+            if (html) box.innerHTML = msg; else box.textContent = msg;
+            box.hidden = false;
+        }
+        function showView(name) {
+            $('#loginView').hidden = name !== 'login';
+            $('#listView').hidden = name !== 'list';
+            $('#editView').hidden = name !== 'edit';
+            $('#lockBtn').hidden = name === 'login';
+            window.scrollTo(0, 0);
+        }
+
+        /* ---------------- Base64 (UTF-8 safe) ---------------- */
+        function utf8ToB64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            return btoa(bin);
+        }
+        function b64ToUtf8(b64) {
+            const bin = atob(String(b64).replace(/\s/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        /* ---------------- Confirm dialog ---------------- */
+        function ask(opts) {
+            return new Promise((resolve) => {
+                const ok = $('#dlgOk'), cancel = $('#dlgCancel'), overlay = $('#overlay'), dlg = $('#dlg');
+                $('#dlgTitle').textContent = opts.title;
+                $('#dlgMsg').textContent = opts.message;
+                ok.textContent = opts.ok || 'OK';
+                cancel.textContent = opts.cancel || 'Cancel';
+                ok.className = 'btn ' + (opts.danger ? 'btn--danger-solid' : 'btn--orange');
+                overlay.hidden = false; dlg.hidden = false;
+                document.body.classList.add('no-scroll');
+                cancel.focus(); // safest default for destructive actions
+                function done(v) {
+                    overlay.hidden = true; dlg.hidden = true;
+                    document.body.classList.remove('no-scroll');
+                    ok.onclick = cancel.onclick = overlay.onclick = null;
+                    document.removeEventListener('keydown', onKey);
+                    resolve(v);
+                }
+                function onKey(e) { if (e.key === 'Escape') done(false); }
+                ok.onclick = () => done(true);
+                cancel.onclick = () => done(false);
+                overlay.onclick = () => done(false);
+                document.addEventListener('keydown', onKey);
+            });
+        }
+
+        /* ---------------- GitHub REST API ---------------- */
+        class GhError extends Error { constructor(status, message) { super(message || ('HTTP ' + status)); this.status = status; } }
+
+        const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
+        const contentsUrl = (path) => API + '/repos/' + encodeURIComponent(session.owner) + '/' + encodeURIComponent(session.repo) + '/contents/' + encPath(path);
+        const authHeaders = (accept) => ({ 'Accept': accept || 'application/vnd.github+json', 'Authorization': 'Bearer ' + session.token, 'X-GitHub-Api-Version': '2022-11-28' });
+
+        async function gh(url, opts) {
+            opts = opts || {};
+            const headers = authHeaders();
+            if (opts.body) headers['Content-Type'] = 'application/json';
+            const res = await fetch(url, { method: opts.method || 'GET', headers: headers, body: opts.body, cache: 'no-store' });
+            if (!res.ok) {
+                let msg = '';
+                try { msg = (await res.json()).message || ''; } catch (e) { /* no body */ }
+                throw new GhError(res.status, msg);
+            }
+            return res.json();
+        }
+
+        function friendly(e, action) {
+            if (e instanceof GhError) {
+                const m = e.message ? ' (GitHub says: ' + e.message + ')' : '';
+                if (e.status === 401) return 'GitHub rejected the token. It may be wrong, expired or revoked.' + m;
+                if (e.status === 403) {
+                    if (/rate limit/i.test(e.message)) return 'GitHub rate limit reached. Wait a few minutes and try again.' + m;
+                    return 'The token is not allowed to do this. It needs "Contents: Read and write" on this repo, and the branch must not be protected against direct pushes.' + m;
+                }
+                if (e.status === 404) return 'Not found. Check the Owner, Repo name and Branch, and make sure the token has access to this repo.' + m;
+                if (e.status === 409 || (e.status === 422 && /sha|does not match/i.test(e.message))) {
+                    return 'products.json changed on GitHub since you loaded it (or another save is in progress). Tap Reload to get the latest version, then redo your edit.' + m;
+                }
+                if (e.status === 422) return 'GitHub rejected the request.' + m;
+                return 'GitHub error ' + e.status + '.' + m;
+            }
+            if (e instanceof TypeError) return 'Network problem. Check your internet connection and try again.';
+            return (action ? action + ': ' : '') + (e && e.message ? e.message : 'Something went wrong.');
+        }
+
+        async function readProducts() {
+            let d;
+            try {
+                d = await gh(contentsUrl(PRODUCTS_PATH) + '?ref=' + encodeURIComponent(session.branch) + '&_=' + Date.now());
+            } catch (e) {
+                if (e instanceof GhError && e.status === 404) {
+                    // Distinguish "file missing" from "repo/branch missing / no access": this throws 404 if the branch is unreachable.
+                    await gh(API + '/repos/' + encodeURIComponent(session.owner) + '/' + encodeURIComponent(session.repo) + '/branches/' + encodeURIComponent(session.branch));
+                    return { missing: true };
+                }
+                throw e;
+            }
+            if (Array.isArray(d)) throw new Error('"products.json" is a folder in this repo. Rename or remove it on GitHub first.');
+            let text;
+            if (d.content && d.encoding === 'base64') {
+                text = b64ToUtf8(d.content);
+            } else {
+                // Larger than 1 MB: fetch the raw file instead
+                const res = await fetch(contentsUrl(PRODUCTS_PATH) + '?ref=' + encodeURIComponent(session.branch) + '&_=' + Date.now(), { headers: authHeaders('application/vnd.github.raw+json'), cache: 'no-store' });
+                if (!res.ok) throw new GhError(res.status, '');
+                text = await res.text();
+            }
+            return { sha: d.sha, text: text };
+        }
+
+        async function existingSha(path) {
+            try {
+                const d = await gh(contentsUrl(path) + '?ref=' + encodeURIComponent(session.branch) + '&_=' + Date.now());
+                return Array.isArray(d) ? null : d.sha;
+            } catch (e) {
+                if (e instanceof GhError && e.status === 404) return null;
+                throw e;
+            }
+        }
+
+        function putFile(path, base64, message, sha) {
+            const body = { message: message, content: base64, branch: session.branch };
+            if (sha) body.sha = sha;
+            return gh(contentsUrl(path), { method: 'PUT', body: JSON.stringify(body) });
+        }
+
+        /* ---------------- Session / login ---------------- */
+        function loadPrefs() {
+            let prefs = {};
+            try { prefs = JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) { prefs = {}; }
+            let guess = { owner: '', repo: '' };
+            const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+            if (m) {
+                const first = location.pathname.split('/').filter(Boolean)[0] || '';
+                guess = { owner: m[1], repo: /\.html?$/i.test(first) ? '' : first };
+            }
+            $('#l_owner').value = prefs.owner || guess.owner || DEFAULTS.owner;
+            $('#l_repo').value = prefs.repo || guess.repo || DEFAULTS.repo;
+            $('#l_branch').value = prefs.branch || DEFAULTS.branch;
+        }
+
+        function clearSession() {
+            try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
+            session = null; products = []; fileSha = null; changes = []; editing = null; draft = null;
+            pending.clear(); previews.clear();
+            $('#l_token').value = '';
+            $('#l_token').type = 'password';
+            $('#l_show').checked = false;
+            updatePublishBar();
+            showAlert('');
+            showView('login');
+        }
+
+        async function loadFromGitHub() {
+            const r = await readProducts();
+            if (r.missing) {
+                products = []; fileSha = null;
+                showAlert('products.json was not found on branch "' + session.branch + '". Upload the products.json file to the repo root first (it holds your current catalogue). If you publish from here now, a NEW products.json with only the items you add will be created.', 'info');
+            } else {
+                let data;
+                try { data = JSON.parse(r.text); } catch (e) { throw new Error('products.json on GitHub is not valid JSON, so admin will not touch it. Fix it on github.com first.'); }
+                const list = Array.isArray(data) ? data : (data && data.products);
+                if (!Array.isArray(list)) throw new Error('products.json must be a list of products.');
+                products = list.filter((p) => p && p.id);
+                fileSha = r.sha;
+                showAlert('');
+            }
+            changes = [];
+            pending.clear();
+            updatePublishBar();
+            refreshSeriesList();
+            renderList();
+        }
+
+        async function login(e) {
+            e.preventDefault();
+            const owner = $('#l_owner').value.trim();
+            const repo = $('#l_repo').value.trim();
+            const branch = ($('#l_branch').value.trim() || 'main');
+            const token = $('#l_token').value.trim();
+            const err = $('#loginError');
+            err.hidden = true;
+            if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(owner)) return fail('Enter a valid GitHub owner (username or organisation).');
+            if (!/^[A-Za-z0-9._-]{1,100}$/.test(repo)) return fail('Enter a valid repository name.');
+            if (!/^[^\s~^:?*\[\\]+$/.test(branch)) return fail('Enter a valid branch name (usually "main").');
+            if (!token || /\s/.test(token)) return fail('Paste your Personal Access Token (no spaces).');
+
+            function fail(msg) { err.textContent = msg; err.hidden = false; }
+            session = { owner: owner, repo: repo, branch: branch, token: token };
+            const btn = $('#loginBtn');
+            btn.disabled = true; btn.textContent = 'Checking...';
+            try {
+                await loadFromGitHub();
+                try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (x) { /* private mode: stay signed in memory only */ }
+                try { localStorage.setItem(PREFS_KEY, JSON.stringify({ owner: owner, repo: repo, branch: branch })); } catch (x) { /* ignore */ }
+                $('#l_token').value = '';
+                showView('list');
+            } catch (x) {
+                session = null;
+                fail(friendly(x, 'Could not sign in'));
+            } finally {
+                btn.disabled = false; btn.textContent = 'Unlock admin';
+            }
+        }
+
+        async function lock() {
+            if (changes.length) {
+                const ok = await ask({ title: 'Lock and discard changes?', message: 'You have ' + changes.length + ' unpublished change(s). Locking will discard them.', ok: 'Lock & discard', danger: true });
+                if (!ok) return;
+            }
+            clearSession();
+            toast('Locked. Token removed from this tab.');
+        }
+
+        async function reload() {
+            if (changes.length) {
+                const ok = await ask({ title: 'Discard unpublished changes?', message: 'Reloading from GitHub will throw away your ' + changes.length + ' unpublished change(s).', ok: 'Discard & reload', danger: true });
+                if (!ok) return;
+            }
+            setBusy(true, 'Reloading...');
+            try { await loadFromGitHub(); toast('Loaded the latest catalogue from GitHub'); }
+            catch (e) { showAlert(friendly(e, 'Reload failed'), 'error'); }
+            finally { setBusy(false); }
+        }
+
+        /* ---------------- List view ---------------- */
+        function renderList() {
+            const q = $('#q').value.trim().toLowerCase();
+            const cat = $('#catFilter').value;
+            const rows = [];
+            products.forEach((p, i) => {
+                if (cat !== 'all' && p.cat !== cat) return;
+                if (q && (p.name + ' ' + p.id + ' ' + (p.brand || '') + ' ' + (p.series || '') + ' ' + (p.tags || '')).toLowerCase().indexOf(q) === -1) return;
+                rows.push({ p: p, i: i });
+            });
+            $('#count').textContent = rows.length + ' of ' + products.length + ' items';
+            if (!rows.length) {
+                $('#items').innerHTML = '<div class="adm-card" style="text-align:center"><p class="adm-muted" style="margin:0">' + (products.length ? 'No items match your search.' : 'No products yet. Tap "+ Add new stock".') + '</p></div>';
+                return;
+            }
+            $('#items').innerHTML = rows.map(({ p, i }) => {
+                const first = imgs(p)[0];
+                const src = first ? (previews.get(first.src) || first.src) : '';
+                const price = Array.isArray(p.variants) && p.variants.length
+                    ? 'From ' + naira(minPrice(p)) + ' \u00B7 ' + p.variants.length + ' variants'
+                    : naira(p.price);
+                return '<article class="adm-item">' +
+                    (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<div></div>') +
+                    '<div>' +
+                        '<h3>' + esc(p.name) + '</h3>' +
+                        '<div class="adm-item__meta"><span class="badge ' + statusClass(p.status) + '">' + esc(p.status) + '</span>' +
+                        '<span>' + esc(BRANDS[p.brand] || p.brand || '') + ' \u00B7 ' + esc(CATS[p.cat] || p.cat || '') + '</span></div>' +
+                        '<div class="adm-item__price">' + esc(price) + '</div>' +
+                    '</div>' +
+                    '<div class="adm-item__btns">' +
+                        '<button class="btn btn--outline" type="button" data-act="edit" data-i="' + i + '">Edit</button>' +
+                        '<button class="btn btn--danger" type="button" data-act="del" data-i="' + i + '">Delete</button>' +
+                    '</div></article>';
+            }).join('');
+        }
+
+        function refreshSeriesList() {
+            const set = {};
+            products.forEach((p) => { if (p.series) set[p.series] = 1; });
+            $('#seriesList').innerHTML = Object.keys(set).sort().map((s) => '<option value="' + esc(s) + '">').join('');
+        }
+
+        async function deleteProduct(i) {
+            const p = products[i];
+            if (!p) return;
+            const ok = await ask({
+                title: 'Delete this product?',
+                message: '"' + p.name + '" will be removed from the catalogue. It disappears from the live site once you tap Publish. Its image files stay in the asset/ folder.',
+                ok: 'Delete', danger: true
+            });
+            if (!ok) return;
+            products.splice(i, 1);
+            changes.push('Delete ' + p.name);
+            afterChange();
+            toast('Deleted. Tap Publish to make it live.');
+        }
+
+        /* ---------------- Editor ---------------- */
+        function fillSelect(sel, map, includeAll) {
+            const entries = Array.isArray(map) ? map.map((v) => [v, v]) : Object.keys(map).map((k) => [k, map[k]]);
+            sel.innerHTML = (includeAll ? '<option value="all">All categories</option>' : '') +
+                entries.map((e) => '<option value="' + esc(e[0]) + '">' + esc(e[1]) + '</option>').join('');
+        }
+
+        function blankDraft() {
+            return { id: '', name: '', cat: 'accessories', brand: 'oraimo', series: 'Accessories', status: 'In Stock', inquiry: 'Order', model: '', specs: '', condition: '', priceMode: 'single', price: '', variants: [{ label: '', price: '' }], tags: '', images: [] };
+        }
+        function toDraft(p) {
+            const hasVar = Array.isArray(p.variants) && p.variants.length;
+            return {
+                id: p.id || '', name: p.name || '', cat: p.cat || 'accessories', brand: p.brand || 'oraimo', series: p.series || '',
+                status: p.status || 'In Stock', inquiry: p.inquiry || STATUS_INQUIRY[p.status] || 'Order',
+                model: p.model || '', specs: p.specs || '', condition: p.condition || '',
+                priceMode: hasVar ? 'variants' : 'single',
+                price: hasVar || p.price == null ? '' : String(p.price),
+                variants: hasVar ? p.variants.map((v) => ({ label: v.label || '', price: String(v.price == null ? '' : v.price) })) : [{ label: '', price: '' }],
+                tags: p.tags || '',
+                images: imgs(p).map((im) => ({ src: im.src, alt: im.alt || '' }))
+            };
+        }
+
+        function openEditor(index) {
+            const orig = index >= 0 ? products[index] : null;
+            draft = orig ? toDraft(orig) : blankDraft();
+            editing = { index: index, orig: orig, idTouched: !!orig, lastStatus: draft.status };
+            $('#editTitle').textContent = orig ? 'Edit product' : 'Add product';
+            $('#f_name').value = draft.name;
+            $('#f_id').value = draft.id;
+            $('#f_id').readOnly = !!orig;
+            $('#f_idHint').textContent = orig ? 'The ID cannot be changed on an existing product (it keeps the Inquiry Bag and links working).' : 'Letters, numbers and dashes only. Cannot be changed after the product is created.';
+            if (draft.cat && !CATS[draft.cat]) $('#f_cat').insertAdjacentHTML('beforeend', '<option value="' + esc(draft.cat) + '">' + esc(draft.cat) + '</option>');
+            if (draft.brand && !BRANDS[draft.brand]) $('#f_brand').insertAdjacentHTML('beforeend', '<option value="' + esc(draft.brand) + '">' + esc(draft.brand) + '</option>');
+            $('#f_cat').value = draft.cat;
+            $('#f_brand').value = draft.brand;
+            $('#f_series').value = draft.series;
+            $('#f_status').value = draft.status;
+            $('#f_inquiry').value = draft.inquiry;
+            $('#f_specs').value = draft.specs;
+            $('#f_model').value = draft.model;
+            $('#f_condition').value = draft.condition;
+            $('#f_tags').value = draft.tags;
+            $('#f_price').value = draft.price;
+            $('#f_imgpath').value = '';
+            $$('input[name="priceMode"]').forEach((r) => { r.checked = r.value === draft.priceMode; });
+            syncPriceMode();
+            renderVariants();
+            renderImages();
+            $('#editError').hidden = true;
+            $('#imgStatus').textContent = 'Photos are resized to 1200px and saved into the asset/ folder when you Publish. The first image is the main one.';
+            showView('edit');
+            $('#f_name').focus({ preventScroll: true });
+        }
+
+        function closeEditor() {
+            // remove any select options added for unknown cat/brand values
+            fillSelect($('#f_cat'), CATS);
+            fillSelect($('#f_brand'), BRANDS);
+            editing = null; draft = null;
+            showView('list');
+        }
+
+        function syncPriceMode() {
+            const mode = ($('input[name="priceMode"]:checked') || {}).value || 'single';
+            $('#singleBox').hidden = mode !== 'single';
+            $('#variantBox').hidden = mode !== 'variants';
+            if (mode === 'variants' && !$$('.adm-vrow').length) { draft.variants = draft.variants.length ? draft.variants : [{ label: '', price: '' }]; renderVariants(); }
+        }
+
+        function collectDraft() {
+            const d = draft;
+            d.name = $('#f_name').value.trim();
+            d.id = $('#f_id').value.trim();
+            d.cat = $('#f_cat').value;
+            d.brand = $('#f_brand').value;
+            d.series = $('#f_series').value.trim();
+            d.status = $('#f_status').value;
+            d.inquiry = $('#f_inquiry').value;
+            d.specs = $('#f_specs').value.trim();
+            d.model = $('#f_model').value.trim();
+            d.condition = $('#f_condition').value.trim();
+            d.tags = $('#f_tags').value.trim();
+            d.price = $('#f_price').value.trim();
+            d.priceMode = ($('input[name="priceMode"]:checked') || {}).value || 'single';
+            d.variants = $$('.adm-vrow').map((r) => ({ label: $('[data-f="label"]', r).value.trim(), price: $('[data-f="price"]', r).value.trim() }));
+            $$('.adm-irow').forEach((r, i) => { if (d.images[i]) d.images[i].alt = $('input', r).value.trim(); });
+        }
+
+        function renderVariants() {
+            $('#variantList').innerHTML = draft.variants.map((v, i) =>
+                '<div class="adm-vrow">' +
+                    '<input data-f="label" type="text" value="' + esc(v.label) + '" placeholder="e.g. 8GB + 256GB" aria-label="Variant ' + (i + 1) + ' label">' +
+                    '<input data-f="price" type="text" inputmode="numeric" value="' + esc(v.price) + '" placeholder="Price (\u20A6)" aria-label="Variant ' + (i + 1) + ' price">' +
+                    '<button type="button" data-vdel="' + i + '" aria-label="Remove variant ' + (i + 1) + '">&times;</button>' +
+                '</div>').join('');
+        }
+
+        function renderImages() {
+            const box = $('#imgList');
+            if (!draft.images.length) { box.innerHTML = '<p class="adm-hint">No images yet. Upload at least one photo.</p>'; return; }
+            box.innerHTML = draft.images.map((im, i) =>
+                '<div class="adm-irow">' +
+                    '<img src="' + esc(previews.get(im.src) || im.src) + '" alt="">' +
+                    '<div><input type="text" value="' + esc(im.alt) + '" placeholder="Describe the image (alt text)" aria-label="Alt text for image ' + (i + 1) + '">' +
+                    '<small>' + esc(im.src) + (pending.has(im.src) ? ' \u00B7 uploads when you Publish' : '') + '</small></div>' +
+                    '<div class="adm-irow__a">' +
+                        (i === 0 ? '<span class="badge badge--stock">Main image</span>' : '<button type="button" data-img="main" data-i="' + i + '">Make main</button>') +
+                        '<button type="button" data-img="del" data-i="' + i + '">Remove</button>' +
+                    '</div>' +
+                '</div>').join('');
+        }
+
+        /* ---- image processing: resize + JPEG, so phone photos are small and fast ---- */
+        function readAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const fr = new FileReader();
+                fr.onload = () => resolve(fr.result);
+                fr.onerror = () => reject(new Error('Could not read the photo.'));
+                fr.readAsDataURL(file);
+            });
+        }
+        function loadImage(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error('This photo format is not supported by your browser. Try a JPG or PNG.'));
+                img.src = src;
+            });
+        }
+        async function processImage(file) {
+            const img = await loadImage(await readAsDataURL(file));
+            const MAX = 1200;
+            const scale = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            let q = 0.85, dataUrl = canvas.toDataURL('image/jpeg', q);
+            while (dataUrl.length > 900000 && q > 0.5) { q -= 0.1; dataUrl = canvas.toDataURL('image/jpeg', q); }
+            return { dataUrl: dataUrl, base64: dataUrl.split(',')[1] };
+        }
+        function newImagePath() {
+            const base = slugify($('#f_id').value) || slugify($('#f_name').value) || 'product';
+            let path;
+            do { path = ASSET_DIR + base + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.jpg'; } while (pending.has(path));
+            return path;
+        }
+
+        async function onFiles(ev) {
+            const files = Array.from(ev.target.files || []);
+            ev.target.value = '';
+            if (!files.length) return;
+            collectDraft();
+            const status = $('#imgStatus');
+            let added = 0;
+            for (let i = 0; i < files.length; i++) {
+                status.textContent = 'Processing photo ' + (i + 1) + ' of ' + files.length + '...';
+                try {
+                    const r = await processImage(files[i]);
+                    const path = newImagePath();
+                    pending.set(path, r.base64);
+                    previews.set(path, r.dataUrl);
+                    draft.images.push({ src: path, alt: draft.name || '' });
+                    added++;
+                } catch (e) {
+                    status.textContent = e.message;
+                    toast(e.message);
+                }
+            }
+            renderImages();
+            if (added) status.textContent = added + ' photo(s) added. They are uploaded to ' + ASSET_DIR + ' when you Publish.';
+        }
+
+        function addPath() {
+            collectDraft();
+            let p = $('#f_imgpath').value.trim().replace(/^\.?\//, '');
+            if (!p) return;
+            if (/^(https?:)?\/\//i.test(p) || /^data:/i.test(p)) { toast('Remote images are blocked by the site\u2019s security policy. Upload the photo instead.'); return; }
+            if (/\s|\.\./.test(p)) { toast('The path cannot contain spaces or "..".'); return; }
+            draft.images.push({ src: p, alt: draft.name || '' });
+            $('#f_imgpath').value = '';
+            renderImages();
+        }
+
+        function validate() {
+            const d = draft;
+            if (!d.name) return { msg: 'Enter the product name.', field: '#f_name' };
+            if (!d.id) return { msg: 'Enter an ID (it is filled automatically from the name).', field: '#f_id' };
+            if (!/^[a-z0-9][a-z0-9-]*$/.test(d.id)) return { msg: 'The ID can only contain lowercase letters, numbers and dashes.', field: '#f_id' };
+            if (products.some((p, i) => p.id === d.id && i !== editing.index)) return { msg: 'Another product already uses this ID. Change it to something unique.', field: '#f_id' };
+            if (!d.specs) return { msg: 'Enter the specs / description.', field: '#f_specs' };
+            if (d.priceMode === 'single') {
+                if (toInt(d.price) <= 0) return { msg: 'Enter a price greater than zero.', field: '#f_price' };
+            } else {
+                if (!d.variants.length) return { msg: 'Add at least one variant.', field: '#addVariant' };
+                for (let i = 0; i < d.variants.length; i++) {
+                    if (!d.variants[i].label) return { msg: 'Variant ' + (i + 1) + ' needs a label (e.g. 8GB + 256GB).', field: '.adm-vrow:nth-child(' + (i + 1) + ') [data-f="label"]' };
+                    if (toInt(d.variants[i].price) <= 0) return { msg: 'Variant ' + (i + 1) + ' needs a price greater than zero.', field: '.adm-vrow:nth-child(' + (i + 1) + ') [data-f="price"]' };
+                }
+            }
+            if (!d.images.length) return { msg: 'Add at least one image.', field: '#f_file' };
+            return null;
+        }
+
+        function buildProduct(d, orig) {
+            const p = { id: d.id, name: d.name, cat: d.cat, brand: d.brand, series: d.series || CATS[d.cat] || '', status: d.status, inquiry: d.inquiry };
+            if (d.model) p.model = d.model;
+            p.specs = d.specs;
+            if (d.condition) p.condition = d.condition;
+            p.images = d.images.map((im) => ({ src: im.src, alt: im.alt || d.name }));
+            if (d.priceMode === 'variants') p.variants = d.variants.map((v) => ({ label: v.label, price: toInt(v.price) }));
+            else p.price = toInt(d.price);
+            p.tags = d.tags || [d.name, BRANDS[d.brand] || d.brand, d.series, CATS[d.cat] || ''].join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
+            if (orig) Object.keys(orig).forEach((k) => { if (KNOWN_KEYS.indexOf(k) === -1) p[k] = orig[k]; }); // keep any extra fields
+            return p;
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            collectDraft();
+            const err = $('#editError');
+            const v = validate();
+            if (v) {
+                err.textContent = v.msg; err.hidden = false;
+                const el = $(v.field); if (el && el.focus) { el.focus(); }
+                return;
+            }
+            err.hidden = true;
+            const p = buildProduct(draft, editing.orig);
+            if (editing.index >= 0) {
+                if (JSON.stringify(products[editing.index]) === JSON.stringify(p)) { closeEditor(); toast('No changes to save.'); return; }
+                products[editing.index] = p;
+                changes.push('Edit ' + p.name);
+            } else {
+                products.unshift(p); // newest stock first
+                changes.push('Add ' + p.name);
+            }
+            refreshSeriesList();
+            closeEditor();
+            afterChange();
+            toast('Saved to draft. Tap Publish to make it live.');
+        }
+
+        /* ---------------- Publish ---------------- */
+        function afterChange() { updatePublishBar(); renderList(); }
+
+        function updatePublishBar() {
+            const bar = $('#publishBar');
+            bar.hidden = !session || !changes.length;
+            $('#pubCount').textContent = changes.length + ' unpublished change' + (changes.length === 1 ? '' : 's');
+            if (!busy) $('#pubStatus').textContent = 'Not live until you publish';
+        }
+
+        function setBusy(on, label) {
+            busy = on;
+            ['#publishBtn', '#discardBtn', '#addBtn', '#reloadBtn'].forEach((s) => { $(s).disabled = on; });
+            if (label) $('#pubStatus').textContent = label;
+            if (!on) updatePublishBar();
+        }
+
+        function commitMessage() {
+            let msg = 'Admin: ' + changes.slice(0, 3).join('; ');
+            if (changes.length > 3) msg += ' (+' + (changes.length - 3) + ' more)';
+            return msg.length > 200 ? msg.slice(0, 197) + '...' : msg;
+        }
+
+        async function publish() {
+            if (busy || !changes.length) return;
+            setBusy(true, 'Starting...');
+            showAlert('');
+            try {
+                // 1) Upload only images that are still used by a product, one at a time (parallel commits to one branch can collide)
+                const used = {};
+                products.forEach((p) => imgs(p).forEach((im) => { used[im.src] = 1; }));
+                const todo = Array.from(pending.keys()).filter((path) => used[path]);
+                for (let i = 0; i < todo.length; i++) {
+                    const path = todo[i];
+                    $('#pubStatus').textContent = 'Uploading image ' + (i + 1) + ' of ' + todo.length + '...';
+                    const sha = await existingSha(path);
+                    await putFile(path, pending.get(path), 'Admin: upload ' + path, sha);
+                    pending.delete(path);
+                }
+                // 2) Write products.json (UTF-8 -> Base64) with the SHA we loaded
+                $('#pubStatus').textContent = 'Saving products.json...';
+                const text = JSON.stringify(products, null, 2) + '\n';
+                const res = await putFile(PRODUCTS_PATH, utf8ToB64(text), commitMessage(), fileSha);
+                fileSha = res && res.content ? res.content.sha : fileSha;
+                const n = changes.length;
+                changes = [];
+                pending.clear();
+                setBusy(false);
+                renderList();
+                const live = new URL('./', location.href).href;
+                showAlert('Published ' + n + ' change' + (n === 1 ? '' : 's') + '. GitHub Pages takes about a minute to update. <a href="' + esc(live) + '" target="_blank" rel="noopener noreferrer">Open live site</a> (pull down to refresh if you still see old data).', 'ok', true);
+                toast('Published to GitHub');
+            } catch (e) {
+                setBusy(false);
+                showAlert('Publish failed. ' + friendly(e), 'error');
+                $('#pubStatus').textContent = 'Publish failed. Your changes are still saved here.';
+            }
+        }
+
+        async function discard() {
+            if (!changes.length) return;
+            const ok = await ask({ title: 'Discard all changes?', message: 'This throws away your ' + changes.length + ' unpublished change(s) and reloads the live catalogue.', ok: 'Discard', danger: true });
+            if (!ok) return;
+            setBusy(true, 'Reloading...');
+            try { await loadFromGitHub(); toast('Changes discarded'); }
+            catch (e) { showAlert(friendly(e, 'Reload failed'), 'error'); }
+            finally { setBusy(false); }
+        }
+
+        /* ---------------- Wire up ---------------- */
+        function init() {
+            fillSelect($('#f_cat'), CATS);
+            fillSelect($('#f_brand'), BRANDS);
+            fillSelect($('#f_status'), STATUSES);
+            fillSelect($('#f_inquiry'), INQUIRIES);
+            fillSelect($('#catFilter'), CATS, true);
+            loadPrefs();
+
+            $('#loginForm').addEventListener('submit', login);
+            $('#l_show').addEventListener('change', (e) => { $('#l_token').type = e.target.checked ? 'text' : 'password'; });
+            $('#lockBtn').addEventListener('click', lock);
+            $('#reloadBtn').addEventListener('click', reload);
+            $('#addBtn').addEventListener('click', () => openEditor(-1));
+            $('#q').addEventListener('input', renderList);
+            $('#catFilter').addEventListener('change', renderList);
+            $('#items').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-act]');
+                if (!b) return;
+                const i = Number(b.getAttribute('data-i'));
+                if (b.getAttribute('data-act') === 'edit') openEditor(i); else deleteProduct(i);
+            });
+
+            $('#editForm').addEventListener('submit', saveProduct);
+            $('#cancelEdit').addEventListener('click', closeEditor);
+            $('#f_name').addEventListener('input', () => {
+                if (editing && !editing.idTouched) $('#f_id').value = slugify($('#f_name').value);
+            });
+            $('#f_id').addEventListener('input', () => { if (editing) editing.idTouched = true; });
+            $('#f_status').addEventListener('change', () => {
+                const cur = $('#f_inquiry').value;
+                if (editing && cur === STATUS_INQUIRY[editing.lastStatus]) $('#f_inquiry').value = STATUS_INQUIRY[$('#f_status').value];
+                if (editing) editing.lastStatus = $('#f_status').value;
+            });
+            $$('input[name="priceMode"]').forEach((r) => r.addEventListener('change', () => { collectDraft(); syncPriceMode(); }));
+            $('#addVariant').addEventListener('click', () => { collectDraft(); draft.variants.push({ label: '', price: '' }); renderVariants(); const rows = $$('.adm-vrow'); const last = rows[rows.length - 1]; if (last) $('[data-f="label"]', last).focus(); });
+            $('#variantList').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-vdel]');
+                if (!b) return;
+                collectDraft();
+                draft.variants.splice(Number(b.getAttribute('data-vdel')), 1);
+                if (!draft.variants.length) draft.variants.push({ label: '', price: '' });
+                renderVariants();
+            });
+            $('#imgList').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-img]');
+                if (!b) return;
+                collectDraft();
+                const i = Number(b.getAttribute('data-i'));
+                if (b.getAttribute('data-img') === 'del') draft.images.splice(i, 1);
+                else draft.images.unshift(draft.images.splice(i, 1)[0]);
+                renderImages();
+            });
+            $('#f_file').addEventListener('change', onFiles);
+            $('#addPath').addEventListener('click', addPath);
+            $('#f_imgpath').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPath(); } });
+
+            $('#publishBtn').addEventListener('click', publish);
+            $('#discardBtn').addEventListener('click', discard);
+
+            window.addEventListener('beforeunload', (e) => { if (changes.length) { e.preventDefault(); e.returnValue = ''; } });
+
+            // Resume an active session in this tab (token lives only in sessionStorage)
+            let saved = null;
+            try { saved = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) { saved = null; }
+            if (saved && saved.owner && saved.repo && saved.branch && saved.token) {
+                session = saved;
+                showView('list');
+                showAlert('Loading catalogue from GitHub...', 'info');
+                loadFromGitHub().catch((e) => {
+                    const msg = friendly(e, 'Could not resume');
+                    clearSession();
+                    loadPrefs();
+                    const err = $('#loginError'); err.textContent = msg; err.hidden = false;
+                });
+            } else {
+                showView('login');
+            }
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>
