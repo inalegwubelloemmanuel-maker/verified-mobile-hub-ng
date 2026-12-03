@@ -1,5 +1,23 @@
 [
   {
+    "id": "original-oraimo-45w-gan-ultra-fast-wall-charger-and-type-c-c",
+    "name": "Original Oraimo 45W GaN Ultra-Fast Wall Charger & Type-C Cable",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Original Oraimo 45W GaN UK 3-pin fast wall charger with AniFast technology and included Type-C to Type-C fast-charging cable—supports PD 3.0 & PPS Super Fast Charging for Samsung Galaxy S-series, iPhone 15/16/17, Google Pixel, and iPads.",
+    "images": [
+      {
+        "src": "asset/oraimo-45w-charger.webp",
+        "alt": "Original Oraimo 45W GaN Ultra-Fast Wall Charger & Type-C Cable"
+      }
+    ],
+    "price": 16900,
+    "tags": "Original Oraimo 45W GaN Ultra-Fast Wall Charger & Type-C Cable"
+  },
+  {
     "id": "oraimo-conch-2-wired-earphones-3-5mm-jack-deep-bass",
     "name": "Oraimo Conch 2 Wired Earphones (3.5mm Jack, Deep Bass)",
     "cat": "accessories",
