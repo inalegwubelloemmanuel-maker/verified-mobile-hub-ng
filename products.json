@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-magcable-60w-magnetic-self-winding-type-c-to-type-c-c",
+    "name": "Oraimo MagCable 60W Magnetic Self-Winding Type-C to Type-C Cable (1m)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "1-meter 60W Power Delivery (PD) braided USB Type-C to Type-C fast-charging & data cable with magnetic self-winding coil design (tangle-free storage), durable aluminum alloy connectors, and anti-fray nylon weave.  \n​",
+    "images": [
+      {
+        "src": "asset/oraimo-magcable-60w.webp",
+        "alt": "Oraimo MagCable 60W Magnetic Self-Winding Type-C to Type-C Cable (1m)"
+      }
+    ],
+    "price": 7500,
+    "tags": "Oraimo MagCable 60W Magnetic Self-Winding Type-C to Type-C Cable (1m)"
+  },
+  {
     "id": "oraimo-powermate-10w-wall-charger-and-type-c-cable",
     "name": "Oraimo PowerMate 10W Wall Charger & Type-C Cable",
     "cat": "accessories",
