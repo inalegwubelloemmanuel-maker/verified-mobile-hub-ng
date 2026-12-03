@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-watch-5-lite-smart-watch-2-01-hd-display-bluetooth-ca",
+    "name": "Oraimo Watch 5 Lite Smart Watch (2.01\" HD Display, Bluetooth Calls)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "2.01\" HD full-touch color display with HD voice Bluetooth calling, IP68 dust and water resistance, heart-rate & fitness tracking, and up to 7-day battery life.",
+    "images": [
+      {
+        "src": "asset/oraimo-watch-5-lite.webp",
+        "alt": "Oraimo Watch 5 Lite Smart Watch (2.01\" HD Display, Bluetooth Calls)"
+      }
+    ],
+    "price": 21000,
+    "tags": "oraimo watch 5 lite smart watch (2.01\" hd display, bluetooth calls) oraimo accessories accessories"
+  },
+  {
     "id": "oraimo-powernova-q31-30-000mah-22-5w-fast-charging-power-ban",
     "name": "Oraimo PowerNova Q31 30,000mAh 22.5W Fast Charging Power Bank",
     "cat": "accessories",
