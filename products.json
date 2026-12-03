@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-powermate-10w-wall-charger-and-type-c-cable",
+    "name": "Oraimo PowerMate 10W Wall Charger & Type-C Cable",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "Compact 10W (5V/2A) UK 3-pin wall charger adapter with AniFast smart charging technology, multi-protect surge/overheating safety system, and included 1m USB-A to Type-C charging & data cable.",
+    "images": [
+      {
+        "src": "asset/oraimo-powermate-10w.webp",
+        "alt": "Oraimo PowerMate 10W Wall Charger & Type-C Cable"
+      }
+    ],
+    "price": 5000,
+    "tags": "Oraimo PowerMate 10W Wall Charger & Type-C Cable"
+  },
+  {
     "id": "original-oraimo-45w-gan-ultra-fast-wall-charger-and-type-c-c",
     "name": "Original Oraimo 45W GaN Ultra-Fast Wall Charger & Type-C Cable",
     "cat": "accessories",
