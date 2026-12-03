@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-powernova-q31-30-000mah-22-5w-fast-charging-power-ban",
+    "name": "Oraimo PowerNova Q31 30,000mAh 22.5W Fast Charging Power Bank",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "30,000mAh ultra-high-capacity battery with 22.5W fast charging (PD & QC 3.0), two-way USB Type-C (IN/OUT), LED digital battery & fast-charge indicator display, and AniFast multi-protect safety system.",
+    "images": [
+      {
+        "src": "asset/oraimo-power-nova-q31.webp",
+        "alt": "Oraimo PowerNova Q31 30,000mAh 22.5W Fast Charging Power Bank"
+      }
+    ],
+    "price": 35900,
+    "tags": "Oraimo PowerNova Q31 30,000mAh 22.5W Fast Charging Power Bank"
+  },
+  {
     "id": "oraimo-traveler-12-byte-20-000mah-power-bank-led-display",
     "name": "Oraimo Traveler 12 Byte 20,000mAh Power Bank (LED Display)",
     "cat": "accessories",
