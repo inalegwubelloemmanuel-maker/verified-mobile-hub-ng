@@ -1,5 +1,23 @@
 [
   {
+    "id": "oraimo-braided-type-c-to-lightning-fast-charging-iphone-cabl",
+    "name": "Oraimo Braided Type-C to Lightning Fast Charging iPhone Cable (1m)",
+    "cat": "accessories",
+    "brand": "oraimo",
+    "series": "Accessories",
+    "status": "In Stock",
+    "inquiry": "Order",
+    "specs": "1-meter braided USB Type-C to Lightning fast-charging & data cable supporting Power Delivery (PD) fast charge (up to 45W cable rating / 27W–30W iPhone fast charge), reinforced strain-relief connectors, and anti-fray nylon weave (compatible with iPhone 8 through iPhone 14 Pro Max and Lightning iPads).",
+    "images": [
+      {
+        "src": "asset/oraimo-typec-iphone-cable.webp",
+        "alt": "Oraimo Braided Type-C to Lightning Fast Charging iPhone Cable (1m)"
+      }
+    ],
+    "price": 3500,
+    "tags": "Oraimo Braided Type-C to Lightning Fast Charging iPhone Cable (1m)"
+  },
+  {
     "id": "oraimo-powersolar-12-000mah-38-4wh-22-5w-portable-solar-ligh",
     "name": "Oraimo PowerSolar 12,000mAh (38.4Wh) 22.5W Portable Solar Lighting & Charging System",
     "cat": "accessories",
